@@ -873,6 +873,7 @@ h1 .ln{display:block}
       if (t0 === null) t0 = now;
       const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - (1 - k) ** 3;
       if (k >= 1) return finish();
+      if (k === 0) return requestAnimationFrame(step);
       el.textContent = pre + Math.max(0, to * e).toFixed(dec) + suf;
       requestAnimationFrame(step);
     };
