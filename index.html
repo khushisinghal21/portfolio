@@ -863,14 +863,21 @@ h1 .ln{display:block}
 
   /* numbers count up when they come into view */
   const countUp = el => {
+    if (document.visibilityState !== 'visible') return;
     const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
-    const t0 = performance.now(), dur = 1200;
+    const final = el.textContent, dur = 1200;
+    let t0 = null, done = false;
+    const finish = () => { done = true; el.textContent = final; };
     const step = now => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3;
-      el.textContent = pre + (to * e).toFixed(dec) + suf;
-      if (k < 1) requestAnimationFrame(step);
+      if (done) return;
+      if (t0 === null) t0 = now;
+      const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - (1 - k) ** 3;
+      if (k >= 1) return finish();
+      el.textContent = pre + Math.max(0, to * e).toFixed(dec) + suf;
+      requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
+    setTimeout(finish, dur + 500);
   };
 
   /* contribution heatmap: snapshot of github.com/khushisinghal21, 30 Nov 2025 to 5 Dec 2026 */
