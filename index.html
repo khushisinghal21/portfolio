@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khushi Singhal</title>
+<meta name="description" content="Khushi Singhal builds AI agents and the backends behind them. Projects, skills, achievements, and a lot of coffee.">
+<meta property="og:title" content="Khushi Singhal">
+<meta property="og:description" content="AI agents, RAG and backend engineering, measured on held-out data. Pinned projects, a terminal, and a lot of coffee.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d81b6a'/%3E%3Cpath d='M8 12h13l-1.4 10a3 3 0 0 1-3 2.6h-4.2a3 3 0 0 1-3-2.6z' fill='%23fff'/%3E%3Cpath d='M21 14q4 0 3.4 3.6T20 20.5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: warm, playful, exact where it counts
+   IDEA a pink Pinterest board for an engineer: pinned project cards, a cameo, a cafe menu, a ticket, a live terminal
+   PICTURE her cameo floating in a collage under string lights, drifting pink light behind; each pin has a drawn cover
+   COLOUR blush-pink dotted board, white pins, plum ink, magenta accent, fairy-light gold; night = the same board after dark
+   TYPE Schibsted Grotesk throughout; Caveat for handwritten notes; JetBrains Mono only inside code
+   LAYOUT name + typed line left, collage right; skills ribbon; masonry board; pipeline + hashmap; heatmap; stacks below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#fce4ec,#1c0b15);--bg2:light-dark(#f9d3e2,#251019);--paper:light-dark(#ffffff,#2c1523);--ink:light-dark(#2a0e1e,#fde8f0);--mute:light-dark(#7d4a65,#d6a8c0);--acc:light-dark(#d81b6a,#ff70ad);--on:light-dark(#ffffff,#2a0716);--gold:light-dark(#c98a1e,#f5c260);--coffee:light-dark(#6b402b,#d8a47c);--line:light-dark(rgba(42,14,30,.12),rgba(253,232,240,.14));--tape:light-dark(rgba(216,27,106,.26),rgba(255,112,173,.3));--term:light-dark(#26101c,#110710);--deep:light-dark(#5a1240,#3d0c2c);--sky:light-dark(#ffe6d4,#3a2030)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg) radial-gradient(color-mix(in srgb,var(--acc) 16%,transparent) 1px,transparent 1.6px) 0 0/22px 22px;color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.03em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px)}h3{font-size:22px;letter-spacing:-.02em}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+.hand{font-family:Caveat,cursive;font-weight:700;letter-spacing:0}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(24px,3vw,40px)}.head p{max-width:56ch;margin:10px 0 0;color:var(--mute)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:var(--on);font:700 16px "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:translate .25s,box-shadow .25s}.btn.ghost{background:color-mix(in srgb,var(--paper) 60%,transparent);color:var(--ink);border-color:var(--ink)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5),transparent 70%);translate:-120% 0;transition:translate .7s}.btn:hover{translate:0 -2px;box-shadow:0 10px 22px -12px var(--acc)}.btn:hover::after{translate:120% 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}@keyframes float{50%{translate:0 -9px}}@keyframes reveal{from{opacity:0;transform:translateY(42px) scale(.97)}to{opacity:1;transform:none}}
+.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+@supports (animation-timeline:view()){.rv{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 75%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<style>
+.progress{position:fixed;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--acc),var(--gold));transform-origin:left;transform:scaleX(0);z-index:60}
+@supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{transform:scaleX(1)}}
+.nav{padding-inline:max(5vw,16px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);z-index:30;position:relative}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.nav-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.logo svg{width:32px;height:32px;transition:rotate .4s}.logo:hover svg{rotate:-12deg}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:background .25s,color .25s}
+.links a:hover{background:var(--paper)}
+.links a.on{background:var(--acc);color:var(--on)}
+@media(max-width:760px){.links{width:100%;margin-inline:-6px}}
+</style>
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Khushi Singhal, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--acc)"/><path d="M8 12h13l-1.4 10a3 3 0 0 1-3 2.6h-4.2a3 3 0 0 1-3-2.6z" fill="var(--on)"/><path d="M21 14q4 0 3.4 3.6T20 20.5" stroke="var(--on)" stroke-width="2" fill="none"/></svg>
+      Khushi Singhal
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#work">Work</a><a href="#skills">Skills</a><a href="#activity">Activity</a><a href="#experience">Experience</a><a href="#offscreen">Off-screen</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;padding-top:clamp(80px,8vw,116px);overflow:clip}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.b1{width:620px;height:620px;right:-160px;top:0;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 30%,transparent),transparent 66%);animation:drift 16s ease-in-out infinite alternate}
+.b2{width:480px;height:480px;left:-180px;bottom:-140px;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 30%,transparent),transparent 66%);animation:drift 21s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-70px,50px) scale(1.15)}}
+#lights{position:absolute;left:0;top:0;width:100%;height:76px;pointer-events:none}
+.tw{animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:1}to{opacity:.3}}
+.hero-grid{position:relative;max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hello{font-size:34px;color:var(--acc);margin:0 0 4px;rotate:-3deg;transform-origin:left;display:flex;align-items:center;gap:8px}
+.wave{display:inline-block;animation:wave 2.4s ease-in-out 1.2s infinite;transform-origin:70% 80%}
+@keyframes wave{0%,60%,100%{rotate:0deg}10%,30%{rotate:16deg}20%,40%{rotate:-8deg}}
+h1{font-size:clamp(58px,8vw,110px);line-height:.92;letter-spacing:-.05em}
+h1 .ln{display:block}
+.typed{font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.03em;margin:22px 0 6px;min-height:1.3em}
+.typed span{color:var(--acc)}
+.caret{display:inline-block;width:3px;height:.95em;background:var(--acc);margin-left:4px;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{font-size:clamp(17px,1.5vw,19px);line-height:1.55;max-width:44ch;margin:8px 0 12px;font-weight:500}
+.meta{color:var(--mute);max-width:52ch;margin:0 0 22px}
+.status{display:inline-flex;gap:12px;align-items:center;padding:11px 16px;border-radius:16px;background:color-mix(in srgb,var(--paper) 75%,transparent);border:1px solid var(--line);font-weight:600;font-size:15px;margin:0 0 24px;line-height:1.35}
+.status i{position:relative;width:10px;height:10px;border-radius:50%;background:#22b070;flex:none}
+.status i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22b070;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.collage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:center}
+.cameo{grid-row:span 3;margin:0;background:var(--paper);border-radius:30px;padding:20px 20px 16px;border:1px solid var(--line);text-align:center;position:relative;box-shadow:0 30px 60px -36px color-mix(in srgb,var(--acc) 70%,transparent)}
+.cameo.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards .35s,float 7s ease-in-out 1.3s infinite}
+.pinhead{position:absolute;top:-11px;left:50%;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8cc0,var(--acc) 60%);transform:translateX(-50%);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.ring{border-radius:50%;padding:6px;border:2px solid var(--gold)}
+.ring img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:50%}
+.cameo figcaption{margin-top:12px;line-height:1.3}.cameo b{display:block;font-size:17px}.cameo span{font-size:14px;color:var(--mute)}
+.sticker{width:min(116px,100%);justify-self:center}
+.sticker .ringtext{transform-box:view-box;transform-origin:70px 70px;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{background:color-mix(in srgb,var(--gold) 26%,var(--paper));padding:16px 18px;border-radius:3px 3px 3px 24px;rotate:2deg;font:600 22px/1.2 Caveat,cursive}
+.note.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards .55s,float 6s ease-in-out 1.5s infinite}
+.note b{display:block;font-size:26px;margin-bottom:4px;color:var(--acc)}
+.note ul{margin:0;padding-left:18px}
+.mini{background:var(--term);color:#fde8f0;border-radius:14px;padding:12px 14px 14px;font:13px/1.6 "JetBrains Mono",ui-monospace,monospace;rotate:-1.5deg}
+.mini.in{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards .7s,float 8s ease-in-out 1.7s infinite}
+.mini .dots{display:flex;gap:6px;margin-bottom:8px}.mini .dots i{width:9px;height:9px;border-radius:50%;background:#ff70ad}.mini .dots i+i{background:#f5c260}.mini .dots i+i+i{background:#7fd19b}
+.mini p{margin:0;overflow-wrap:anywhere}.mini .p{color:#ff70ad}
+.mini .cur{display:inline-block;width:8px;height:14px;background:#ff70ad;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.collage{max-width:620px}}
+@media(max-width:600px){.collage{gap:12px}.cameo{padding:14px 12px 12px}.note{font-size:19px;padding:12px}.note b{font-size:22px}.mini{font-size:12px;padding:10px}.hello{font-size:30px}}
+</style>
+<section class="band hero" id="top">
+  <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+  <svg id="lights" viewBox="0 0 1200 76" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <div class="hero-grid">
+    <div>
+      <p class="hand hello in" style="--d:.05s">hi, I'm <span class="wave" aria-hidden="true">✦</span></p>
+      <h1><span class="ln in" style="--d:.12s">Khushi</span><span class="ln in" style="--d:.22s">Singhal</span></h1>
+      <p class="typed in" style="--d:.34s" aria-live="off">I build <span id="typed">AI agents</span><i class="caret" aria-hidden="true"></i></p>
+      <p class="lede in" style="--d:.44s">AI agents and the backends behind them, measured honestly: held-out evals, real baselines, confidence intervals.</p>
+      <p class="meta in" style="--d:.52s">B.Tech in Computer and Communication Engineering at LNMIIT Jaipur, class of 2027. Most recently an AI and full stack intern at AARM Health, shipping a patient-facing AI assistant to production.</p>
+      <p class="status in" style="--d:.6s"><i></i>Open to SDE and AI engineering internships. I can join immediately.</p>
+      <div class="cta in" style="--d:.68s">
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn ghost" href="mailto:khushisinghal736@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://github.com/khushisinghal21" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="collage">
+      <figure class="cameo in">
+        <span class="pinhead" aria-hidden="true"></span>
+        <div class="ring"><img src="cameo.jpg" alt="Portrait of Khushi Singhal" width="560" height="700"></div>
+        <figcaption><b>AI and backend engineer</b><span>Jaipur, India</span></figcaption>
+      </figure>
+      <svg class="sticker in" style="--d:.45s" viewBox="0 0 140 140" role="img" aria-label="Round sticker: powered by coffee and curiosity">
+        <defs><path id="ring" d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
+        <circle cx="70" cy="70" r="66" fill="var(--acc)"/><circle cx="70" cy="70" r="62" fill="none" stroke="var(--on)" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <g class="ringtext"><text font-family="Schibsted Grotesk,sans-serif" font-size="13" font-weight="800" fill="var(--on)" letter-spacing="1.5"><textPath href="#ring">powered by coffee and curiosity ✦</textPath></text></g>
+        <path d="M50 60h36l-4 26a7 7 0 0 1-7 6H61a7 7 0 0 1-7-6z" fill="var(--on)"/><path d="M86 65q11 0 9 10t-12 9" stroke="var(--on)" stroke-width="4" fill="none"/>
+        <path d="M60 52q-4-6 0-11M70 52q-4-6 0-11M80 52q-4-6 0-11" stroke="var(--on)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="note in"><b>today's stack</b><ul><li>coffee, cup no. 3</li><li>LangGraph</li><li>FastAPI</li><li>one stubborn bug</li></ul></div>
+      <div class="mini in" aria-label="Terminal snippet">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <p><span class="p">$</span> whoami</p><p>khushi singhal</p>
+        <p><span class="p">$</span> cat focus.txt</p><p>agents, RAG, APIs</p>
+        <p><span class="p">$</span> <span class="cur"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tick-wrap{overflow:hidden;padding:18px 0 8px}
+.ticker{background:var(--ink);color:var(--bg);rotate:-1.6deg;margin:0 -3vw;padding:16px 0;overflow:hidden;position:relative;z-index:2}
+.track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.grp{display:flex;align-items:center;flex:none}
+.grp span{font-weight:800;font-size:clamp(18px,2.1vw,26px);letter-spacing:-.02em;padding:0 18px;white-space:nowrap}
+.grp b{color:var(--acc);font-size:18px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+</style>
+<div class="tick-wrap"><div class="ticker" aria-label="Skills: LangGraph, RAG, multi-agent systems, FastAPI, PostgreSQL, Redis, WebSockets, guardrails, LLM evals, MCP, Next.js">
+  <div class="track">
+    <div class="grp"><span>LangGraph</span><b>✦</b><span>RAG</span><b>✦</b><span>Multi-agent systems</span><b>✦</b><span>FastAPI</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>Redis</span><b>✦</b><span>WebSockets</span><b>✦</b><span>Guardrails</span><b>✦</b><span>LLM evals</span><b>✦</b><span>MCP</span><b>✦</b><span>Next.js</span><b>✦</b><span>Coffee</span><b>✦</b></div>
+    <div class="grp" aria-hidden="true"><span>LangGraph</span><b>✦</b><span>RAG</span><b>✦</b><span>Multi-agent systems</span><b>✦</b><span>FastAPI</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>Redis</span><b>✦</b><span>WebSockets</span><b>✦</b><span>Guardrails</span><b>✦</b><span>LLM evals</span><b>✦</b><span>MCP</span><b>✦</b><span>Next.js</span><b>✦</b><span>Coffee</span><b>✦</b></div>
+  </div>
+</div></div>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s,translate .25s}
+.chip:hover{translate:0 -2px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:14px;color:var(--mute);font-weight:600;margin-left:6px;white-space:nowrap}
+.board{columns:3 290px;column-gap:22px}
+.pin{break-inside:avoid;margin:0 0 22px;background:var(--paper);border-radius:26px;overflow:hidden;border:1px solid var(--line);display:flow-root;transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.pin:hover{translate:0 -6px;box-shadow:0 24px 44px -26px color-mix(in srgb,var(--acc) 75%,transparent)}
+.pin[hidden]{display:none}
+.cover{position:relative;background:var(--cv);overflow:hidden}
+.cover svg{display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pin:hover .cover svg{transform:scale(1.05)}
+.save{position:absolute;top:12px;right:12px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:var(--on);font:800 14px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer;transition:opacity .25s,translate .25s,background .25s}
+.save[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (hover:hover){.save[aria-pressed=false]{opacity:0;translate:0 -6px}.pin:hover .save,.save:focus-visible{opacity:1;translate:0 0}}
+.fav{position:absolute;left:12px;top:14px;font:700 22px/1 Caveat,cursive;background:var(--paper);color:var(--acc);padding:6px 12px 4px;border-radius:999px;rotate:-4deg}
+.pb{padding:18px 20px 20px}
+.cat{font-size:13px;color:var(--mute);font-weight:700;margin:0 0 6px}
+.pin h3{font-size:25px;margin-bottom:8px}
+.pin p{margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 14px}
+.stats b{display:block;font-size:27px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:var(--mute);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.tags li{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 10%,var(--paper))}
+.pin details{border-top:1px solid var(--line);margin-top:10px}
+.pin summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.pin summary::-webkit-details-marker{display:none}
+.pin summary::before{content:"+";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--acc) 14%,var(--paper));color:var(--acc);font-weight:800;transition:rotate .3s}
+.pin details[open] summary::before{rotate:45deg}
+.pin details ul{margin:0 0 12px;padding-left:18px;font-size:15px}.pin details li{margin-bottom:6px}
+.pin details[open] ul{animation:rise .4s ease-out}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;font-size:15px;text-decoration:none;transition:background .25s,color .25s}
+.go a:first-child,.go a:hover{background:var(--ink);color:var(--bg)}
+.small{font-size:14px;color:var(--mute)}
+.more{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 60%,var(--gold)));color:var(--on);border:0}
+.more .pb{padding:26px 24px}.more p{color:var(--on)}.more .go a{border-color:var(--on);background:var(--on);color:var(--acc)}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>Things I've built</h2><p>Pinned from my GitHub and resume. Most are AI agents with a backend that keeps them honest, and every number here comes from a held-out or blind evaluation.</p></div>
+      <div class="chips" role="group" aria-label="Filter projects">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="ai" aria-pressed="false">AI agents</button>
+        <button class="chip" data-f="backend" aria-pressed="false">Backend</button>
+        <button class="chip" data-f="research" aria-pressed="false">Research</button>
+        <span class="count" id="count" aria-live="polite">5 pins</span>
+      </div>
+    </div>
+
+    <div class="board">
+
+      <article class="pin rv" data-b="backend" style="--cv:color-mix(in srgb,var(--gold) 22%,var(--paper))">
+        <div class="cover">
+          <svg viewBox="0 0 320 226" role="img" aria-label="A live typing race with three racers' progress bars and keycaps">
+            <text x="20" y="84" font-size="14" font-weight="700" fill="var(--ink)" font-family="Schibsted Grotesk,sans-serif">live race, 3 racers</text>
+            <circle cx="152" cy="79" r="4.5" fill="#22b070"/>
+            <g font-size="14" font-family="Schibsted Grotesk,sans-serif" font-weight="600" fill="var(--ink)">
+              <text x="20" y="114">you</text><rect x="80" y="103" width="220" height="13" rx="6.5" fill="var(--ink)" fill-opacity=".1"/><rect class="race r1" x="80" y="103" width="196" height="13" rx="6.5" fill="var(--acc)"/>
+              <text x="20" y="140">friend</text><rect x="80" y="129" width="220" height="13" rx="6.5" fill="var(--ink)" fill-opacity=".1"/><rect class="race r2" x="80" y="129" width="150" height="13" rx="6.5" fill="var(--gold)"/>
+              <text x="20" y="166">rival</text><rect x="80" y="155" width="220" height="13" rx="6.5" fill="var(--ink)" fill-opacity=".1"/><rect class="race r3" x="80" y="155" width="112" height="13" rx="6.5" fill="var(--mute)"/>
+            </g>
+            <g font-family="JetBrains Mono,monospace" font-size="15" font-weight="600" text-anchor="middle" fill="var(--ink)">
+              <rect x="20" y="182" width="32" height="32" rx="7" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".3"/><text x="36" y="204">T</text>
+              <rect x="56" y="182" width="32" height="32" rx="7" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".3"/><text x="72" y="204">Y</text>
+              <rect class="key" x="92" y="182" width="32" height="32" rx="7" fill="var(--acc)"/><text x="108" y="204" fill="var(--on)">P</text>
+              <rect x="128" y="182" width="32" height="32" rx="7" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".3"/><text x="144" y="204">E</text>
+              <rect x="170" y="182" width="130" height="32" rx="7" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".3"/>
+            </g>
+          </svg>
+          <span class="fav">favourite build</span>
+          <button class="save" aria-pressed="false">Save</button>
+        </div>
+        <div class="pb">
+          <p class="cat">Full stack, real-time</p>
+          <h3>TypeFast</h3>
+          <p>A real-time multiplayer typing platform: live races against friends, global and daily leaderboards, and speed and accuracy tracked over time.</p>
+          <div class="stats"><div><b data-to="150" data-suf="+">150+</b><span>concurrent connections</span></div><div><b>&lt;100 ms</b><span>latency</span></div><div><b data-to="60" data-pre="~" data-suf="%">~60%</b><span>fewer DB reads</span></div></div>
+          <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>WebSockets</li><li>Redis Pub/Sub</li><li>PostgreSQL</li><li>Prisma</li><li>Auth.js</li></ul>
+          <details><summary>How it works</summary><ul>
+            <li>Event-driven architecture: Redis caching and Pub/Sub keep races in sync and removed about 60% of database reads</li>
+            <li>Three core features: Auth.js login, global and daily leaderboards, live races</li>
+            <li>Monorepo with a Next.js app and a shared Prisma and PostgreSQL package</li>
+          </ul></details>
+          <div class="go"><a href="https://github.com/khushisinghal21/typeffast" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="pin rv" data-b="ai backend" style="--cv:color-mix(in srgb,var(--acc) 12%,var(--paper))">
+        <div class="cover">
+          <svg viewBox="0 0 320 236" role="img" aria-label="A scam message from a hijacked hotel account, stamped blocked with two reasons">
+            <rect x="18" y="20" width="284" height="104" rx="18" fill="var(--paper)"/>
+            <path d="M40 124l-6 14 20-14z" fill="var(--paper)"/>
+            <g font-family="Schibsted Grotesk,sans-serif">
+              <text x="36" y="44" font-size="13" font-weight="700" fill="var(--mute)">from the hotel's real account</text>
+              <text x="36" y="70" font-size="15" font-weight="600" fill="var(--ink)">We couldn't verify your card.</text>
+              <text x="36" y="91" font-size="15" font-weight="600" fill="var(--ink)">Confirm in 12 hours at</text>
+              <text x="36" y="112" font-size="15" font-weight="600" fill="var(--ink)">pay-now.example or lose it.</text>
+              <g font-size="13" font-weight="700" fill="var(--ink)">
+                <rect x="18" y="154" width="146" height="26" rx="13" fill="var(--paper)"/><text x="30" y="172">pay before arrival</text>
+                <rect x="18" y="188" width="120" height="26" rx="13" fill="var(--paper)"/><text x="30" y="206">brand-new link</text>
+              </g>
+              <g class="stamp"><g transform="rotate(-9 238 184)"><rect x="176" y="162" width="124" height="44" rx="6" fill="none" stroke="#d1453b" stroke-width="3.5"/><text x="238" y="192" text-anchor="middle" font-size="21" font-weight="800" fill="#d1453b" letter-spacing="2">BLOCKED</text></g></g>
+            </g>
+          </svg>
+          <button class="save" aria-pressed="false">Save</button>
+        </div>
+        <div class="pb">
+          <p class="cat">Trust and safety, hackathon</p>
+          <h3>StayGuard</h3>
+          <p>A FastAPI service that screens every hotel-to-guest message and decides to deliver, warn, hold or block it, so scams sent from hijacked hotel accounts never reach the guest.</p>
+          <div class="stats"><div><b data-to="89" data-suf="%">89%</b><span>scams caught, blind eval</span></div><div><b data-to="5.1" data-dec="1" data-suf=" ms">5.1 ms</b><span>p95 decision time</span></div><div><b data-to="670">670</b><span>tests, 96% coverage</span></div></div>
+          <ul class="tags"><li>Python</li><li>FastAPI</li><li>scikit-learn</li><li>LLM agents</li><li>SQLite</li></ul>
+          <details><summary>How it works</summary><ul>
+            <li>Combines booking-aware rules, a 392K-domain phishing check, a TF-IDF classifier and prosecutor and defender LLM agents</li>
+            <li>One-click account-takeover containment: session revocation, guest PIN rotation and guest alerts</li>
+            <li>PII masking, fail-closed error handling and a SHA-256 hash-chained audit log</li>
+            <li>Caught 66 of 74 scams on blind, hash-locked sets and cut false holds from 18 to 10 against the classifier alone (p &lt; 0.05); a pre-registered check also rejected a proposed encoder upgrade</li>
+          </ul></details>
+          <p class="small">My own problem statement for HackCellence x Embark (Booking Holdings India and HackerEarth). Cleared Round 1.</p>
+          <div class="go"><a href="https://github.com/khushisinghal21/stayguard" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="pin rv" data-b="ai" style="--cv:color-mix(in srgb,var(--coffee) 13%,var(--paper))">
+        <div class="cover">
+          <svg viewBox="0 0 320 236" role="img" aria-label="A support tweet passes a safety gate and is either auto-replied or escalated">
+            <rect x="18" y="18" width="284" height="68" rx="18" fill="var(--paper)"/>
+            <g font-family="Schibsted Grotesk,sans-serif" font-weight="600" font-size="14" fill="var(--ink)">
+              <text x="34" y="46">@AppleSupport battery drains</text>
+              <text x="34" y="68">fast since the update, help?</text>
+            </g>
+            <g stroke="var(--ink)" stroke-opacity=".45" stroke-width="2" fill="none" class="flowpath"><path d="M160 86v24"/><path d="M130 144l-44 36"/><path d="M190 144l44 36"/></g>
+            <rect x="96" y="110" width="128" height="34" rx="17" fill="var(--ink)"/>
+            <g font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="14" text-anchor="middle">
+              <text x="160" y="132" fill="var(--paper)">safety gate</text>
+              <rect x="18" y="180" width="134" height="40" rx="20" fill="var(--paper)" stroke="#22b070" stroke-width="2"/><text x="85" y="205" fill="var(--ink)">auto-reply</text>
+              <rect x="168" y="180" width="134" height="40" rx="20" fill="var(--paper)" stroke="var(--acc)" stroke-width="2"/><text x="235" y="205" fill="var(--ink)">escalate + why</text>
+            </g>
+          </svg>
+          <button class="save" aria-pressed="false">Save</button>
+        </div>
+        <div class="pb">
+          <p class="cat">AI agents, customer support</p>
+          <h3>Support Copilot</h3>
+          <p>A support agent for @AppleSupport tweets. It classifies intent and screens for safety issues before drafting anything, then auto-replies or escalates to a human with a stated reason.</p>
+          <div class="stats"><div><b data-to="95.2" data-dec="1" data-suf="%">95.2%</b><span>real escalations caught</span></div><div><b data-to="124">124</b><span>held-out examples</span></div><div><b>0%</b><span>trivial baseline</span></div></div>
+          <ul class="tags"><li>Python</li><li>RAG</li><li>Guardrails</li><li>Evaluation</li><li>Render</li></ul>
+          <details><summary>How it works</summary><ul>
+            <li>Screens for prompt injection, hardware hazards, PII, fraud and human requests before any LLM call</li>
+            <li>Drafts replies with retrieval over 2017 to 2018 historical Apple Support resolutions, with output guardrails for PII, unsafe advice and grounding</li>
+            <li>Missed 1 of 21 real escalations on held-out data</li>
+            <li>Found and fixed a data-leakage bug in my own evaluation; numbers now come from held-out rows only, and a test asserts the generator never runs on gated input</li>
+          </ul></details>
+          <div class="go"><a href="https://hiver-ai-support-agent.onrender.com/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/khushisinghal21/Support-Copilot" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="pin rv" data-b="ai" style="--cv:var(--deep)">
+        <div class="cover">
+          <svg viewBox="0 0 320 214" role="img" aria-label="A voice waveform and a Hinglish message: koi aaya hi nahi, kal shaam bhej do">
+            <g id="wave"></g>
+            <rect x="18" y="110" width="284" height="70" rx="18" fill="#fde8f0"/>
+            <g font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="16" fill="#5a1240">
+              <text x="36" y="139">koi aaya hi nahi,</text><text x="36" y="162">kal shaam bhej do</text>
+            </g>
+            <text x="20" y="204" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="14" fill="#f5c260">Hinglish in, Hinglish out</text>
+          </svg>
+          <button class="save" aria-pressed="false">Save</button>
+        </div>
+        <div class="pb">
+          <p class="cat">Voice AI, delivery-recovery analysis</p>
+          <h3>Two-way Hindi voice agent</h3>
+          <p>A voice agent for code-mixed Hindi and Hinglish, from speech recognition to LLM to speech, that also finds where couriers are faking delivery attempts.</p>
+          <div class="stats"><div><b data-to="1" data-dec="1">1.0</b><span>precision</span></div><div><b data-to="0.93" data-dec="2">0.93</b><span>recall</span></div><div><b>2 of 2</b><span>planted hotspots found</span></div></div>
+          <ul class="tags"><li>Python</li><li>faster-whisper</li><li>Gemini</li><li>edge-tts</li><li>Statistics</li></ul>
+          <details><summary>How it works</summary><ul>
+            <li>Logs every stage's output and timing per turn, and asks the caller to repeat when recognition confidence is low</li>
+            <li>Extracts outcomes from calls about failed deliveries, checking each quote against the caller's exact words</li>
+            <li>Flags fake delivery attempts per courier and pincode with Wilson 95% confidence intervals</li>
+            <li>Tested on 600 synthetic calls with no false alarms, backed by 38 tests</li>
+          </ul></details>
+          <div class="go"><a href="https://github.com/khushisinghal21/Two-Way-Regional-Hindi-Voice-Agent" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="pin rv" data-b="research" style="--cv:#b9ad9c">
+        <div class="cover">
+          <svg viewBox="0 0 320 210" role="img" aria-label="An aerial tile of rooftops with segmentation masks and solar panels outlined">
+            <rect width="320" height="210" fill="#b9ad9c"/>
+            <path d="M0 96H320M150 0V210" stroke="#d8cfc2" stroke-width="14"/>
+            <g fill="#8f8474"><rect x="18" y="14" width="110" height="64" rx="3"/><rect x="176" y="18" width="80" height="58" rx="3"/><rect x="270" y="20" width="40" height="52" rx="3"/><rect x="22" y="116" width="72" height="76" rx="3"/><rect x="176" y="118" width="124" height="70" rx="3"/></g>
+            <g class="masks" fill="#d81b6a" fill-opacity=".42" stroke="#d81b6a" stroke-width="2"><rect x="18" y="14" width="110" height="64" rx="3"/><rect x="176" y="18" width="80" height="58" rx="3"/><rect x="22" y="116" width="72" height="76" rx="3"/><rect x="176" y="118" width="124" height="70" rx="3"/></g>
+            <g fill="#1b2340" stroke="#f5c260" stroke-width="1.5"><rect x="32" y="26" width="40" height="26"/><rect x="196" y="132" width="52" height="30"/></g>
+            <path d="M52 26v26M32 39h40M222 132v30M196 147h52" stroke="#f5c260" stroke-width="1"/>
+            <rect x="100" y="166" width="74" height="30" rx="15" fill="#fff"/><text x="137" y="186" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="14" font-weight="800" fill="#2a0e1e">IoU 0.90</text>
+          </svg>
+          <button class="save" aria-pressed="false">Save</button>
+        </div>
+        <div class="pb">
+          <p class="cat">Computer vision research</p>
+          <h3>Rooftop solar estimation from satellite imagery</h3>
+          <p>Two-stage U-Net and ResNet-34 segmentation trained on two public aerial-imagery datasets, then adapted to Jaipur rooftops without any Jaipur training labels.</p>
+          <div class="stats"><div><b data-to="0.90" data-dec="2">0.90</b><span>IoU on AIRS</span></div><div><b data-to="0.72" data-dec="2">0.72</b><span>IoU on Jaipur, no labels</span></div></div>
+          <ul class="tags"><li>PyTorch</li><li>U-Net</li><li>ResNet-34</li><li>Domain adaptation</li></ul>
+          <p class="small">Every model scored on a tile-split test set with bootstrap 95% confidence intervals.</p>
+        </div>
+      </article>
+
+      <article class="pin more rv" data-b="ai backend research">
+        <div class="pb">
+          <p class="hand" style="font-size:28px;margin:0 0 4px;line-height:1">and the rest of the board</p>
+          <h3>More on GitHub</h3>
+          <p>35 repositories: proofs of concept, agents, take-home builds and experiments.</p>
+          <div class="go"><a href="https://github.com/khushisinghal21" target="_blank" rel="noopener">Browse my GitHub</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+<style>
+.race{transform-box:fill-box;transform-origin:left;animation:race 3.2s cubic-bezier(.3,.6,.2,1) infinite alternate}
+.r2{animation-duration:3.8s}.r3{animation-duration:4.4s}
+@keyframes race{from{transform:scaleX(.15)}}
+.key{animation:press 1.6s ease-in-out infinite}
+@keyframes press{50%{opacity:.55}}
+.stamp{transform-box:fill-box;transform-origin:center;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.pin:hover .stamp{transform:scale(1.12)}
+.flowpath path{stroke-dasharray:6 5;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-11}}
+#wave rect{transform-box:fill-box;transform-origin:center;animation:eq 1.2s ease-in-out infinite alternate}
+@keyframes eq{to{transform:scaleY(.35)}}
+.masks rect{animation:mask 2.6s ease-in-out infinite alternate}
+@keyframes mask{from{fill-opacity:.12}}
+</style>
+
+<style>
+.alt{background:color-mix(in srgb,var(--paper) 55%,transparent)}
+.route{list-style:none;margin:0 0 clamp(36px,4vw,56px);padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;position:relative;counter-reset:s}
+.route::before{content:"";position:absolute;left:24px;right:8%;top:22px;height:4px;background:repeating-linear-gradient(90deg,var(--acc) 0 14px,transparent 14px 24px);background-size:24px 4px;animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:24px 0}}
+.stop{position:relative;padding-top:62px}
+.stop::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 0 0 6px var(--bg);transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
+.stop:hover::before{scale:1.15}
+.stop h3{font-size:20px}
+.stop p{font-size:15px;color:var(--mute);margin:6px 0 8px}
+.stop small{font-size:13px;font-weight:800;color:var(--acc);display:block}
+.hm-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:14px}
+.hm-head h3{font-size:28px}
+.code{background:var(--term);color:#fde8f0;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -40px color-mix(in srgb,var(--acc) 80%,transparent)}
+.code .tbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:rgba(255,255,255,.06);font:13px "JetBrains Mono",ui-monospace,monospace;color:#d6a8c0}
+.code .tbar i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff70ad;margin-right:6px}.code .tbar i+i{background:#f5c260}.code .tbar i+i+i{background:#7fd19b;margin-right:12px}
+.code pre{margin:0;padding:18px 0 22px;font:14.5px/1.8 "JetBrains Mono",ui-monospace,monospace;overflow-x:auto}
+.code pre .l{display:block;padding:0 20px;transition:background .2s}
+.code pre .l:hover{background:rgba(255,112,173,.12)}
+.code .s{color:#f5c260}.code .c{color:#a98798}.code .v{color:#ff70ad}
+.copy{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(253,232,240,.3);background:transparent;color:#fde8f0;font:600 13px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer}
+.copy:hover{background:rgba(253,232,240,.12)}
+@media(max-width:1000px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}.route::before{display:none}}
+@media(max-width:600px){.route{grid-template-columns:1fr;row-gap:22px}.route::before{display:block;left:22px;right:auto;top:0;bottom:0;width:4px;height:auto;background:repeating-linear-gradient(180deg,var(--acc) 0 14px,transparent 14px 24px);background-size:4px 24px;animation-name:flowv}.stop{padding:0 0 0 66px;min-height:48px}.code pre{font-size:13px}}
+@keyframes flowv{to{background-position:0 24px}}
+</style>
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>How I build an agent you can trust</h2><p>My AI work and my backend work meet in one pipeline. Every stop below is something I've shipped in a real project.</p></div>
+    </div>
+    <ol class="route rv">
+      <li class="stop"><h3>Gate the input</h3><p>Prompt-injection, PII, fraud and hazard checks before any model sees the text.</p><small>Support Copilot, StayGuard</small></li>
+      <li class="stop"><h3>Retrieve</h3><p>RAG over real historical resolutions, with embeddings and a vector store.</p><small>Support Copilot</small></li>
+      <li class="stop"><h3>Reason</h3><p>LangGraph agents with tool calling, and adversarial agents that argue a case.</p><small>Maya at AARM Health, StayGuard</small></li>
+      <li class="stop"><h3>Act, with consent</h3><p>The agent proposes; nothing is saved until the user confirms. Ownership and duplicate checks on every write.</p><small>Maya at AARM Health</small></li>
+      <li class="stop"><h3>Verify</h3><p>Quotes checked against exact words; held-out evals against a baseline, with confidence intervals.</p><small>Voice agent, StayGuard</small></li>
+      <li class="stop"><h3>Record</h3><p>SHA-256 hash-chained audit logs and an audit record on every write.</p><small>StayGuard, Maya</small></li>
+    </ol>
+
+    <div class="hm-head rv"><h3>My skills, as a hashmap</h3><span class="hand" style="font-size:24px;color:var(--acc)">O(1) lookup for recruiters</span></div>
+    <div class="code rv">
+      <div class="tbar"><span><i></i><i></i><i></i>skills.py</span><button class="copy" id="copyskills" type="button">Copy</button></div>
+<pre id="skillspre"><span class="l"><span class="v">skills</span> = {</span><span class="l">    <span class="s">"ai_agents"</span>:  [<span class="s">"LangGraph"</span>, <span class="s">"LangChain"</span>, <span class="s">"Multi-agent systems"</span>, <span class="s">"RAG"</span>, <span class="s">"MCP"</span>, <span class="s">"Tool calling"</span>, <span class="s">"LLM evals"</span>],</span><span class="l">    <span class="s">"llms"</span>:       [<span class="s">"OpenAI"</span>, <span class="s">"Anthropic Claude"</span>, <span class="s">"Google Gemini"</span>, <span class="s">"Claude Code"</span>],</span><span class="l">    <span class="s">"ml"</span>:         [<span class="s">"scikit-learn"</span>, <span class="s">"PyTorch"</span>, <span class="s">"Embeddings"</span>, <span class="s">"Qdrant"</span>, <span class="s">"ChromaDB"</span>, <span class="s">"Computer vision"</span>, <span class="s">"faster-whisper"</span>],</span><span class="l">    <span class="s">"ai_safety"</span>:  [<span class="s">"Guardrails"</span>, <span class="s">"Human-in-the-loop"</span>, <span class="s">"Prompt-injection defense"</span>, <span class="s">"PII masking"</span>],</span><span class="l">    <span class="s">"evaluation"</span>: [<span class="s">"Held-out evals"</span>, <span class="s">"Baselines"</span>, <span class="s">"Precision and recall"</span>, <span class="s">"Bootstrap and Wilson CIs"</span>, <span class="s">"p90 latency"</span>],</span><span class="l">    <span class="s">"backend"</span>:    [<span class="s">"FastAPI"</span>, <span class="s">"Node.js"</span>, <span class="s">"Express.js"</span>, <span class="s">"REST APIs"</span>, <span class="s">"WebSockets"</span>, <span class="s">"Webhooks"</span>],</span><span class="l">    <span class="s">"databases"</span>:  [<span class="s">"PostgreSQL"</span>, <span class="s">"MongoDB"</span>, <span class="s">"Redis"</span>, <span class="s">"SQLite"</span>, <span class="s">"SQL window functions"</span>],</span><span class="l">    <span class="s">"frontend"</span>:   [<span class="s">"React.js"</span>, <span class="s">"Next.js"</span>],</span><span class="l">    <span class="s">"languages"</span>:  [<span class="s">"Python"</span>, <span class="s">"JavaScript"</span>, <span class="s">"TypeScript"</span>, <span class="s">"SQL"</span>, <span class="s">"C++"</span>, <span class="s">"Java"</span>],</span><span class="l">    <span class="s">"devops"</span>:     [<span class="s">"Git"</span>, <span class="s">"Docker"</span>, <span class="s">"AWS"</span>, <span class="s">"GitHub Actions"</span>, <span class="s">"Linux"</span>, <span class="s">"pytest"</span>, <span class="s">"Jest"</span>],</span><span class="l">}</span><span class="l"><span class="c"># skills["ai_agents"]  -&gt;  where most of my recent work lives</span></span></pre>
+    </div>
+  </div>
+</section>
+
+<style>
+.hm-card{background:var(--paper);border-radius:26px;border:1px solid var(--line);padding:clamp(16px,2.5vw,28px)}
+.hm-scroll{overflow-x:auto;padding-bottom:4px}
+.hm{min-width:700px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:6px 8px}
+.months{grid-column:2;display:grid;grid-template-columns:repeat(53,minmax(0,1fr));font-size:13px;color:var(--mute);height:18px}
+.months span{white-space:nowrap}
+.days{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));font-size:13px;color:var(--mute);gap:3px}
+.days span{line-height:1;align-self:center}
+.cells{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px}
+.cells i{aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--acc) 7%,var(--paper));transition:scale .2s}
+.cells i:hover{scale:1.6;position:relative;z-index:1}
+.hm-card .l1{background:color-mix(in srgb,var(--acc) 30%,var(--paper))}.hm-card .l2{background:color-mix(in srgb,var(--acc) 55%,var(--paper))}.hm-card .l3{background:color-mix(in srgb,var(--acc) 78%,var(--paper))}.hm-card .l4{background:var(--acc)}
+.hm-card.on .cells i{animation:pop .5s cubic-bezier(.2,.8,.3,1.4) backwards;animation-delay:calc(var(--c) * 16ms)}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.hm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-top:16px;font-size:14px;color:var(--mute)}
+.legend{display:flex;align-items:center;gap:4px}.legend i{width:14px;height:14px;border-radius:3px;background:color-mix(in srgb,var(--acc) 7%,var(--paper))}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px}
+.figs b{display:block;font-size:clamp(30px,3.2vw,42px);line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums}.figs span{font-size:14px;color:var(--mute);font-weight:600}
+</style>
+<section class="band" id="activity">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>190 contributions in the last year</h2><p>My public GitHub activity, 30 Nov 2025 to 5 Dec 2026. Most of it landed between August and October 2026.</p></div>
+      <div class="figs"><div><b data-to="37">37</b><span>active days</span></div><div><b data-to="35">35</b><span>on my busiest day</span></div><div><b data-to="5" data-suf=" days">5 days</b><span>longest streak</span></div></div>
+    </div>
+    <div class="hm-card rv" id="hmcard">
+      <div class="hm-scroll">
+        <div class="hm" role="img" aria-label="GitHub contribution heatmap: 190 contributions over 371 days, concentrated in August to October 2026">
+          <div class="months" id="months"></div>
+          <div class="days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+          <div class="cells" id="cells"></div>
+        </div>
+      </div>
+      <div class="hm-foot">
+        <span>Snapshot of my GitHub calendar, taken 5 Dec 2026. <a href="https://github.com/khushisinghal21" target="_blank" rel="noopener">See it live</a></span>
+        <span class="legend">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.xp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.tl{list-style:none;margin:0;padding:0 0 0 30px;border-left:2px dashed color-mix(in srgb,var(--acc) 40%,transparent);margin-left:9px}
+.tl>li{position:relative;padding-bottom:30px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:-41px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--bg),0 0 0 7px color-mix(in srgb,var(--acc) 30%,transparent)}
+.tl>li:first-child::before{animation:beat 2s ease-in-out infinite}
+@keyframes beat{50%{box-shadow:0 0 0 5px var(--bg),0 0 0 12px color-mix(in srgb,var(--acc) 12%,transparent)}}
+.when{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 2px}
+.tl h3{font-size:26px}
+.role{font-weight:700;margin:4px 0 8px}
+.tl ul{margin:0;padding-left:18px}.tl ul li{margin-bottom:6px}
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wins h3{grid-column:1/-1;font-size:36px;color:var(--acc);margin-bottom:-2px}
+.win{background:var(--paper);border-radius:22px;padding:16px 18px;border:1px solid var(--line);transition:translate .3s,rotate .3s,box-shadow .3s}
+.win:hover{translate:0 -4px;rotate:-1deg;box-shadow:0 18px 30px -22px color-mix(in srgb,var(--acc) 70%,transparent)}
+.win b{display:block;font-size:clamp(26px,2.6vw,32px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin-bottom:6px;color:var(--acc)}
+.win strong{display:block;font-size:15px}
+.win span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.win.wide{grid-column:1/-1}
+@media(max-width:900px){.xp{grid-template-columns:1fr}}
+@media(max-width:420px){.wins{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="experience">
+  <div class="wrap">
+    <div class="head rv"><div><h2>Experience and achievements</h2><p>Two internships shipping to production, and the recognition along the way.</p></div></div>
+    <div class="xp">
+      <ol class="tl">
+        <li class="rv">
+          <p class="when">Jul 2026 to Nov 2026, remote (USA)</p>
+          <h3>AARM Health, Inc.</h3>
+          <p class="role">AI and Full Stack Intern, React, Node.js, PostgreSQL, AWS</p>
+          <ul>
+            <li>Built and shipped to production the appointments feature of Maya, a patient-facing AI health assistant: patients book, reschedule and cancel visits by talking to it in plain language.</li>
+            <li>Let the assistant read patient records and propose a booking, but nothing is saved until the patient confirms, with ownership checks, duplicate-booking protection and an audit record on every write.</li>
+            <li>Maya is a LangGraph agent: the LLM returns structured JSON, the backend calls the APIs, and the result goes back to the LLM to be worded for the patient.</li>
+          </ul>
+        </li>
+        <li class="rv">
+          <p class="when">Jul 2025 to Sep 2025, remote (Germany-based startup)</p>
+          <h3>Modelsuite.ai</h3>
+          <p class="role">Full Stack Developer Intern</p>
+          <ul>
+            <li>Raised creator profile completion by 40% by redesigning responsive React.js components and shipping 8 new features.</li>
+            <li>Cut redundant database queries by 30% by optimising MongoDB schemas, indexing and query patterns across 15+ REST endpoints.</li>
+            <li>Lowered post-merge defects by 25% through peer code review and debugging within sprint cycles.</li>
+          </ul>
+        </li>
+        <li class="rv">
+          <p class="when">2023 to 2027</p>
+          <h3>The LNM Institute of Information Technology</h3>
+          <p class="role">B.Tech, Computer and Communication Engineering, Jaipur</p>
+        </li>
+      </ol>
+      <div class="wins">
+        <h3 class="hand">achievements</h3>
+        <div class="win rv"><b>3rd of 100+</b><strong>AWS Impact Challenge, IIT Bombay</strong><span>National recognition for an AI cloud solution</span></div>
+        <div class="win rv"><b data-to="400" data-suf="+">400+</b><strong>DSA problems solved</strong><span>On <a href="https://leetcode.com/u/khushisinghal_21" target="_blank" rel="noopener">LeetCode</a> and other platforms</span></div>
+        <div class="win rv"><b>Agentic AI</b><strong>Oracle Certified Foundations Associate</strong><span>Aug 2026: agent design, RAG, LangChain, MCP</span></div>
+        <div class="win rv"><b>Round 1</b><strong>HackCellence x Embark</strong><span>Cleared with StayGuard (Booking Holdings India)</span></div>
+        <div class="win wide rv"><b>5+ people</b><strong>Lead Member, Media Cell, Dec 2023 to now</strong><span>Lead the team and managed the TEDx website</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.off{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.off .pin{margin:0}
+.cup{display:block;width:min(230px,80%);margin:8px auto 0}
+.steam path{transform-box:fill-box;transform-origin:center;animation:steam 2.6s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.6s}.steam path:nth-child(3){animation-delay:1.2s}
+@keyframes steam{0%{transform:translateY(8px);opacity:0}40%{opacity:.85}100%{transform:translateY(-12px);opacity:0}}
+#brew{transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.3,.7,.3,1)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;justify-content:center}
+.menu{padding:24px 24px 18px}
+.menu h3{font-size:28px}
+.menu .hand{font-size:24px;color:var(--acc);margin:0 0 12px;line-height:1}
+.menu dl{margin:0}
+.menu dt{display:flex;gap:8px;align-items:baseline;font-weight:800;margin-top:12px}
+.menu dt::after{content:"";flex:1;order:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.menu dt span{order:2;font:600 14px "JetBrains Mono",ui-monospace,monospace;color:var(--acc);white-space:nowrap}
+.menu dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.polaroid{margin:0 auto;max-width:300px;width:100%;background:var(--paper);padding:12px 12px 10px;border-radius:6px;border:1px solid var(--line);rotate:-2.5deg;position:relative;transition:rotate .45s cubic-bezier(.3,1.4,.5,1),scale .45s}
+.polaroid:hover{rotate:1.5deg;scale:1.03}
+.polaroid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.polaroid figcaption{font:700 25px/1.1 Caveat,cursive;text-align:center;margin-top:8px}
+.tape{position:absolute;top:-13px;left:50%;width:104px;height:28px;background:repeating-linear-gradient(45deg,var(--tape) 0 8px,color-mix(in srgb,var(--tape) 60%,transparent) 8px 16px);transform:translateX(-50%) rotate(3deg);border-radius:2px}
+.postcard svg{display:block;width:100%;height:auto}
+.sun{transform-box:fill-box;transform-origin:center;animation:sun 4s ease-in-out infinite alternate}
+@keyframes sun{to{transform:translateY(6px) scale(1.08)}}
+.pass{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) 190px;background:var(--paper);border-radius:26px;border:1px solid var(--line);overflow:hidden;transition:translate .35s,box-shadow .35s}
+.pass:hover{translate:0 -4px;box-shadow:0 24px 44px -28px color-mix(in srgb,var(--acc) 75%,transparent)}
+.pass-main{padding:24px clamp(18px,3vw,30px)}
+.pass-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline}
+.pass-top .hand{font-size:30px;color:var(--acc);margin:0;line-height:1}
+.pass-top p{margin:0;font-weight:700}
+.legs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 20px;align-items:start}
+.code3{font-size:clamp(36px,4.4vw,58px);line-height:1;font-weight:800;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.code3 svg{width:26px;height:26px;flex:none;color:var(--acc)}
+.pass:hover .code3 svg{animation:nudge .6s ease-in-out infinite alternate}
+@keyframes nudge{to{translate:5px 0}}
+.legs p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px dashed var(--line);padding-top:16px}
+.fields span{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.fields b{font-size:15px}
+.stub{border-left:2px dashed var(--line);padding:24px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:color-mix(in srgb,var(--acc) 9%,var(--paper))}
+.stub b{font-size:26px;line-height:1;font-weight:800}
+.stub svg{width:100%;height:64px;color:var(--ink)}
+@media(max-width:1060px){.off{grid-template-columns:repeat(2,minmax(0,1fr))}.pass{grid-column:1/-1}}
+@media(max-width:760px){.pass{grid-template-columns:1fr}.stub{border-left:0;border-top:2px dashed var(--line);flex-direction:row;align-items:center}.stub svg{width:55%}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.off{grid-template-columns:1fr}.legs{grid-template-columns:1fr;gap:12px}.code3{font-size:44px}}
+</style>
+<section class="band" id="offscreen">
+  <div class="wrap">
+    <div class="head rv"><div><h2>Off-screen: coffee and wandering</h2><p>Most of my code was written within arm's reach of a coffee. When I'm not building, I'm travelling, or planning the next trip.</p></div></div>
+    <div class="off">
+
+      <article class="pin rv">
+        <div class="pb">
+          <h3>Coffee is my runtime</h3>
+          <svg class="cup" viewBox="0 0 240 226" role="img" aria-label="A glass of latte that fills each time you brew a cup">
+            <defs>
+              <clipPath id="cupclip"><path d="M52 78H188L176 188Q174 204 158 204H82Q66 204 64 188Z"/></clipPath>
+              <linearGradient id="latte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dcc4"/><stop offset=".16" stop-color="#f1dcc4"/><stop offset=".17" stop-color="#a86b45"/><stop offset="1" stop-color="#5e3522"/></linearGradient>
+            </defs>
+            <g class="steam" stroke="var(--mute)" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M96 62q-10-14 0-26t0-26"/><path d="M120 62q-10-14 0-26t0-26"/><path d="M144 62q-10-14 0-26t0-26"/></g>
+            <ellipse cx="120" cy="212" rx="98" ry="12" fill="var(--ink)" opacity=".1"/>
+            <path d="M52 78H188L176 188Q174 204 158 204H82Q66 204 64 188Z" fill="var(--bg)" opacity=".8"/>
+            <g clip-path="url(#cupclip)"><rect id="brew" x="40" y="78" width="160" height="128" fill="url(#latte)" style="transform:scaleY(.72)"/></g>
+            <path d="M188 100q34 2 30 38t-40 32" stroke="var(--ink)" stroke-width="4" fill="none"/>
+            <path d="M52 78H188L176 188Q174 204 158 204H82Q66 204 64 188Z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M70 92l8 86" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+          </svg>
+          <p id="cupline" style="text-align:center;font-weight:700;margin:6px 0 10px">Brew one and I'll keep count.</p>
+          <div class="row"><button class="btn" id="brewbtn">Brew a cup</button><button class="btn ghost" id="sipbtn">Drink it</button></div>
+        </div>
+      </article>
+
+      <article class="pin menu rv">
+        <h3>Khushi's café</h3>
+        <p class="hand">open during every build</p>
+        <dl>
+          <dt>Espresso.py <span>1 shot</span></dt><dd>Single origin, zero dependencies.</dd>
+          <dt>RAG latte <span>k=10</span></dt><dd>Retrieved, reranked, then steamed.</dd>
+          <dt>Async americano <span>await</span></dt><dd>Never blocks the queue.</dd>
+          <dt>Cold brew deploy <span>v1.0</span></dt><dd>Slow, steady, production-ready.</dd>
+          <dt>Jaipur chai <span>200 OK</span></dt><dd>For when the tests go green.</dd>
+        </dl>
+      </article>
+
+      <figure class="polaroid rv">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="khushi.jpg" alt="Khushi in a sparkly dress, standing under fairy lights at night" width="600" height="800">
+        <figcaption>me, off the clock</figcaption>
+      </figure>
+
+      <article class="pin postcard rv">
+        <svg viewBox="0 0 320 214" role="img" aria-label="Postcard of a tiered pink facade with arched windows, in the style of Jaipur's Pink City">
+          <defs><pattern id="win" width="18" height="26" patternUnits="userSpaceOnUse"><path d="M5 23V11a4 4 0 0 1 8 0v12z" fill="#fff1e8" opacity=".9"/></pattern></defs>
+          <rect width="320" height="214" fill="var(--sky)"/>
+          <circle class="sun" cx="262" cy="56" r="22" fill="var(--gold)" opacity=".85"/>
+          <rect x="30" y="160" width="260" height="54" fill="#e58a98"/><rect x="30" y="160" width="260" height="54" fill="url(#win)"/>
+          <rect x="54" y="124" width="212" height="36" fill="#ec9eaa"/><rect x="54" y="124" width="212" height="36" fill="url(#win)"/>
+          <rect x="80" y="92" width="160" height="32" fill="#e58a98"/><rect x="80" y="92" width="160" height="32" fill="url(#win)"/>
+          <rect x="108" y="66" width="104" height="26" fill="#ec9eaa"/><rect x="108" y="66" width="104" height="26" fill="url(#win)"/>
+          <path d="M132 66q28-34 56 0z" fill="#d9707f"/><path d="M158 34v-10" stroke="#d9707f" stroke-width="3"/>
+          <g fill="#d9707f"><rect x="30" y="156" width="260" height="5"/><rect x="54" y="120" width="212" height="5"/><rect x="80" y="88" width="160" height="5"/></g>
+        </svg>
+        <div class="pb">
+          <h3>Jaipur, the Pink City</h3>
+          <p style="margin:6px 0 0">My college town, and a big reason this page is pink. Before Jaipur, it was Kota for school.</p>
+        </div>
+      </article>
+
+      <article class="pass rv" aria-label="Boarding pass">
+        <div class="pass-main">
+          <div class="pass-top"><p class="hand">boarding pass</p><p>Passenger: Khushi Singhal</p></div>
+          <div class="legs">
+            <div><div class="code3">KTA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h17m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Kota, school days</p></div>
+            <div><div class="code3">JAI<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h17m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Jaipur, LNMIIT</p></div>
+            <div><div class="code3" style="color:var(--acc)">???</div><p>Next: wherever the coffee is good</p></div>
+          </div>
+          <div class="fields">
+            <div><span>Gate</span><b>localhost:3000</b></div>
+            <div><span>Seat</span><b>Window, always</b></div>
+            <div><span>Boarding</span><b>When the build passes</b></div>
+            <div><span>Baggage</span><b>Laptop, notebook</b></div>
+          </div>
+        </div>
+        <div class="stub">
+          <div><span style="font-size:13px;font-weight:700;color:var(--mute)">Destination</span><br><b>Anywhere</b></div>
+          <svg id="barcode" viewBox="0 0 180 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.tgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.term{background:var(--term);color:#fde8f0;border-radius:24px;overflow:hidden;font:15px/1.6 "JetBrains Mono",ui-monospace,monospace;border:1px solid var(--line);box-shadow:0 30px 60px -40px color-mix(in srgb,var(--acc) 80%,transparent)}
+.term .tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(255,255,255,.06);font-size:13px;color:#d6a8c0}
+.term .tbar i{width:12px;height:12px;border-radius:50%;background:#ff70ad}.term .tbar i:nth-child(2){background:#f5c260}.term .tbar i:nth-child(3){background:#7fd19b;margin-right:8px}
+#out{height:360px;overflow-y:auto;padding:16px 20px 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#out .echo{color:#ff70ad}#out .dim{color:#d6a8c0}#out a{color:#f5c260}
+#out>div{animation:rise .3s ease-out}
+.tform{display:flex;align-items:center;gap:10px;padding:10px 20px 16px}
+.tform label{color:#7fd19b;white-space:nowrap}
+#cmd{flex:1;background:transparent;border:0;color:#fff;font:16px "JetBrains Mono",ui-monospace,monospace;min-height:40px;outline:none;caret-color:#ff70ad}
+.tform:focus-within{box-shadow:inset 0 -2px 0 #ff70ad}
+.tside .note{rotate:1.5deg;margin-bottom:18px}
+.tside .chip{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}#out{height:300px}}
+@media(max-width:600px){.term{font-size:13px}.tform label{display:none}}
+</style>
+<section class="band alt" id="terminal">
+  <div class="wrap">
+    <div class="head rv"><div><h2>Or ask the terminal</h2><p>Type help and press Enter, or tap a command.</p></div></div>
+    <div class="tgrid">
+      <div class="term rv" id="termbox">
+        <div class="tbar"><i></i><i></i><i></i>khushi@portfolio: ~</div>
+        <div id="out" aria-live="polite"></div>
+        <form class="tform" id="tform" autocomplete="off">
+          <label for="cmd">khushi@portfolio:~$</label>
+          <input id="cmd" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="type help">
+        </form>
+      </div>
+      <div class="tside rv">
+        <div class="note"><b>psst</b>try <span style="font-family:'JetBrains Mono',monospace;font-size:17px">sudo hire-khushi</span></div>
+        <div class="chips" role="group" aria-label="Quick commands">
+          <button class="chip" data-run="whoami">whoami</button>
+          <button class="chip" data-run="projects">projects</button>
+          <button class="chip" data-run='skills["ai_agents"]'>skills["ai_agents"]</button>
+          <button class="chip" data-run="achievements">achievements</button>
+          <button class="chip" data-run="coffee">coffee</button>
+          <button class="chip" data-run="travel">travel</button>
+          <button class="chip" data-run="contact">contact</button>
+          <button class="chip" data-run="clear">clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:linear-gradient(120deg,#d81b6a,#ff5c9d,#9c1458,#d81b6a);background-size:300% 300%;animation:sheen 16s ease-in-out infinite;color:#fff;position:relative;overflow:clip}
+@keyframes sheen{50%{background-position:100% 50%}}
+.cgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:end}
+.contact h2{font-size:clamp(46px,6.8vw,88px);line-height:.95;letter-spacing:-.045em}
+.contact p{max-width:48ch;margin:18px 0 22px;font-size:18px}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mail a.addr{font-weight:700;font-size:clamp(19px,2.2vw,26px);overflow-wrap:anywhere;text-underline-offset:5px}
+.contact .btn{background:#fff;color:#9c1458;border-color:#fff}
+.socials{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.socials a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:0 22px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);text-decoration:none;font-weight:700;transition:background .25s,translate .25s,color .25s}
+.socials a:hover{background:#fff;color:#9c1458;translate:6px 0}
+.socials span{font-weight:500;font-size:14px;overflow-wrap:anywhere;text-align:right}
+.foot{position:relative;max-width:1240px;margin:clamp(40px,5vw,64px) auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.35);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px}
+.toplink{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;opacity:0;translate:0 14px;pointer-events:none;transition:opacity .3s,translate .3s;z-index:40;box-shadow:0 12px 24px -12px var(--acc)}
+.toplink.show{opacity:1;translate:0 0;pointer-events:auto}
+.toplink svg{width:22px;height:22px}
+@media(max-width:800px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div class="rv">
+      <h2>Let's build something</h2>
+      <p>I'm looking for SDE and AI engineering internships and can join immediately. Email is the fastest way to reach me.</p>
+      <div class="mail">
+        <a class="addr" href="mailto:khushisinghal736@gmail.com">khushisinghal736@gmail.com</a>
+        <button class="btn" id="copy" type="button">Copy email</button>
+      </div>
+    </div>
+    <ul class="socials rv">
+      <li><a href="https://github.com/khushisinghal21" target="_blank" rel="noopener">GitHub <span>khushisinghal21</span></a></li>
+      <li><a href="https://www.linkedin.com/in/khushi-singhal-200421kh" target="_blank" rel="noopener">LinkedIn <span>khushi-singhal-200421kh</span></a></li>
+      <li><a href="https://leetcode.com/u/khushisinghal_21" target="_blank" rel="noopener">LeetCode <span>khushisinghal_21</span></a></li>
+      <li><a href="https://devpost.com/khushiiee21" target="_blank" rel="noopener">Devpost <span>khushiiee21</span></a></li>
+    </ul>
+  </div>
+  <div class="foot"><span>© 2026 Khushi Singhal</span><span>Made in Jaipur, with a lot of coffee.</span></div>
+</section>
+<a class="toplink" id="toplink" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  /* string lights */
+  const L = $('#lights');
+  if (L) {
+    const W = 1200, seg = 200, sag = 52;
+    let wire = 'M0 8';
+    for (let x = 0; x < W; x += seg) wire += ` Q${x + seg / 2} ${8 + sag * 2} ${x + seg} 8`;
+    const cols = ['var(--gold)', 'var(--acc)', '#fff0c8'];
+    let bulbs = '';
+    for (let i = 0; i < W / 25; i++) {
+      const x = 12.5 + i * 25, t = (x % seg) / seg, y = 8 + 2 * sag * 2 * t * (1 - t);
+      const c = cols[i % 3], d = (rnd() * 2.4).toFixed(2);
+      bulbs += `<g class="tw" style="animation-delay:-${d}s"><circle cx="${x}" cy="${y + 10}" r="9" fill="${c}" opacity=".22"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y + 5}" stroke="var(--mute)" stroke-width="1.5"/><ellipse cx="${x}" cy="${y + 10}" rx="3.4" ry="5" fill="${c}"/></g>`;
+    }
+    L.innerHTML = `<path d="${wire}" fill="none" stroke="var(--mute)" stroke-opacity=".5" stroke-width="1.5"/>${bulbs}`;
+  }
+
+  /* typing line in the hero */
+  const typed = $('#typed');
+  const words = ['AI agents', 'RAG pipelines', 'FastAPI backends', 'real-time apps', 'agents that cite their sources'];
+  if (typed && !calm) {
+    let wi = 0, ci = words[0].length, dir = -1;
+    const tick = () => {
+      const w = words[wi];
+      ci += dir;
+      typed.textContent = w.slice(0, ci);
+      let wait = dir > 0 ? 70 : 38;
+      if (dir > 0 && ci === w.length) { dir = -1; wait = 1700; }
+      else if (dir < 0 && ci === 0) { dir = 1; wi = (wi + 1) % words.length; wait = 260; }
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 2400);
+  }
+
+  /* waveform on the voice agent pin */
+  const wave = $('#wave');
+  if (wave) {
+    let w = '';
+    for (let i = 0; i < 28; i++) {
+      const h = 10 + Math.round(rnd() * 50 * Math.sin(Math.PI * (i + 1) / 29) + 6);
+      w += `<rect x="${22 + i * 10}" y="${58 - h / 2}" width="6" height="${h}" rx="3" fill="${i % 4 === 1 ? '#ff70ad' : '#f5c260'}" style="animation-delay:-${(rnd() * 1.2).toFixed(2)}s"/>`;
+    }
+    wave.innerHTML = w;
+  }
+
+  /* board filter */
+  const chips = $$('.chip[data-f]'), pins = $$('#work .pin'), count = $('#count');
+  chips.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+    let n = 0;
+    pins.forEach(p => {
+      const on = f === 'all' || p.dataset.b.split(' ').includes(f);
+      p.hidden = !on;
+      if (on && !p.classList.contains('more')) n++;
+    });
+    count.textContent = `${n} pin${n === 1 ? '' : 's'}`;
+  }));
+
+  /* save buttons */
+  $$('.save').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? 'Saved' : 'Save';
+  }));
+
+  /* numbers count up when they come into view */
+  const countUp = el => {
+    const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+    const t0 = performance.now(), dur = 1200;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3;
+      el.textContent = pre + (to * e).toFixed(dec) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  /* contribution heatmap: snapshot of github.com/khushisinghal21, 30 Nov 2025 to 5 Dec 2026 */
+  const counts = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,1,13,0,0,6,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,6,6,1,35,0,0,0,0,0,0,1,10,0,0,3,0,0,4,0,0,0,0,0,4,0,0,0,3,4,2,0,0,1,3,2,7,0,2,0,0,0,0,0,0,0,0,0,0,0,10,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,3,0,0,2,0,0,0,0,0,0,0,0,0];
+  const levels = '00000000000000000000000300000000000000000000000010000011000000000000000000000000110100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000210000000000000000000000000000000000000000000000000414002200000000000000000000000000122140000001400100200000200012100111301000000000004040000000000000000001000001001000000000';
+  const cells = $('#cells'), months = $('#months');
+  if (cells && months) {
+    const start = new Date(2025, 10, 30);
+    const mn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const fmt = d => `${d.getDate()} ${mn[d.getMonth()]} ${d.getFullYear()}`;
+    let html = '', mh = '';
+    counts.forEach((n, i) => {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const lv = levels[i] || '0', col = Math.floor(i / 7);
+      const label = `${n ? n : 'No'} contribution${n === 1 ? '' : 's'} on ${fmt(d)}`;
+      html += `<i class="l${lv}" style="--c:${col}" title="${label}" aria-hidden="true"></i>`;
+      if (i % 7 === 0 && d.getDate() <= 7 && col < 51) mh += `<span style="grid-column:${col + 1}">${mn[d.getMonth()]}</span>`;
+    });
+    cells.innerHTML = html;
+    months.innerHTML = mh;
+  }
+
+  /* one observer: count-ups, heatmap pop, terminal greeting */
+  const termbox = $('#termbox'), hmcard = $('#hmcard');
+  let greeted = false;
+  if ('IntersectionObserver' in window && !calm) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      if (el.dataset.to) countUp(el);
+      if (el === hmcard) el.classList.add('on');
+      if (el === termbox && !greeted) { greeted = true; typeCmd('whoami'); }
+      io.unobserve(el);
+    }), {threshold: .35});
+    $$('[data-to]').forEach(el => io.observe(el));
+    if (hmcard) io.observe(hmcard);
+    if (termbox) io.observe(termbox);
+  }
+
+  /* coffee */
+  const brew = $('#brew'), cupline = $('#cupline');
+  let cups = 0;
+  const notes = ['Cup 1. Good start.', 'Cup 2. Now we are debugging.', 'Cup 3. Production-ready.', 'Cup 4. Okay, water next.'];
+  const pour = () => {
+    cups++;
+    brew.style.transform = 'scaleY(0)';
+    requestAnimationFrame(() => requestAnimationFrame(() => { brew.style.transform = 'scaleY(.84)'; }));
+    cupline.textContent = cups <= 4 ? notes[cups - 1] : `Cup ${cups}. No judgement here.`;
+    return cups;
+  };
+  $('#brewbtn').addEventListener('click', pour);
+  $('#sipbtn').addEventListener('click', () => {
+    brew.style.transform = 'scaleY(0)';
+    cupline.textContent = cups ? `Finished cup ${cups}. Back to the code.` : 'Finished. Brew another?';
+  });
+
+  /* barcode on the boarding pass */
+  const bc = $('#barcode');
+  if (bc) {
+    let x = 0, bars = '';
+    while (x < 176) { const w = 1 + Math.round(rnd() * 3); bars += `<rect x="${x}" y="0" width="${w}" height="64" fill="currentColor"/>`; x += w + 1 + Math.round(rnd() * 3); }
+    bc.innerHTML = bars;
+  }
+
+  /* skills hashmap, shared with the terminal */
+  const skills = {
+    ai_agents: ['LangGraph', 'LangChain', 'Multi-agent systems', 'RAG', 'MCP', 'Tool calling', 'LLM evals'],
+    llms: ['OpenAI', 'Anthropic Claude', 'Google Gemini', 'Claude Code'],
+    ml: ['scikit-learn', 'PyTorch', 'Embeddings', 'Qdrant', 'ChromaDB', 'Computer vision', 'faster-whisper'],
+    ai_safety: ['Guardrails', 'Human-in-the-loop', 'Prompt-injection defense', 'PII masking'],
+    evaluation: ['Held-out evals', 'Baselines', 'Precision and recall', 'Bootstrap and Wilson CIs', 'p90 latency'],
+    backend: ['FastAPI', 'Node.js', 'Express.js', 'REST APIs', 'WebSockets', 'Webhooks'],
+    databases: ['PostgreSQL', 'MongoDB', 'Redis', 'SQLite', 'SQL window functions'],
+    frontend: ['React.js', 'Next.js'],
+    languages: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'C++', 'Java'],
+    devops: ['Git', 'Docker', 'AWS', 'GitHub Actions', 'Linux', 'pytest', 'Jest']
+  };
+  const flash = (btn, txt, back) => { btn.textContent = txt; setTimeout(() => { btn.textContent = back; }, 2000); };
+  $('#copyskills').addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    try { await navigator.clipboard.writeText($('#skillspre').innerText); flash(btn, 'Copied', 'Copy'); }
+    catch (err) { flash(btn, 'Select to copy', 'Copy'); }
+  });
+
+  /* terminal */
+  const out = $('#out'), inp = $('#cmd'), hist = [];
+  let hi = 0;
+  const say = (text, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = text; out.append(d); };
+  const link = (label, href) => { const d = document.createElement('div'); const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label; d.append(a); out.append(d); };
+  const C = {
+    help: () => ['Commands:', '  whoami              who I am', '  projects            things I have built', '  skills              keys in my skills hashmap', '  skills["<key>"]     look one up, e.g. skills["ai_agents"]', '  experience          where I have worked', '  achievements        recognition so far', '  coffee              brew a cup', '  travel              where I have been', '  contact             how to reach me', '  ls                  list files', '  clear               clear the screen'],
+    whoami: () => ['Khushi Singhal', 'AI + backend engineer, B.Tech CCE at LNMIIT Jaipur (2027).', 'Builds agents that cite, log, and hand off when unsure.', 'Open to SDE and AI engineering internships. Can join immediately.'],
+    projects: () => ['TypeFast          real-time multiplayer typing, 150+ concurrent connections', 'StayGuard         blocks hotel-account scams, 89% caught on a blind eval', 'Support Copilot   support triage agent, 95.2% escalations caught', 'Hindi voice agent Hinglish voice + courier fraud hotspots', 'Rooftop solar     segmentation research, 0.90 IoU on AIRS', {t: 'github.com/khushisinghal21', h: 'https://github.com/khushisinghal21'}],
+    skills: () => ['skills.keys()', '  ' + Object.keys(skills).join(', '), 'Look one up: skills["ai_agents"]'],
+    experience: () => ['Jul-Nov 2026  AARM Health    AI and Full Stack Intern (Maya, LangGraph)', 'Jul-Sep 2025  Modelsuite.ai  Full Stack Developer Intern (+40% profile completion)'],
+    achievements: () => ['3rd of 100+ teams   AWS Impact Challenge, IIT Bombay', '400+                DSA problems solved', 'Oracle Certified    Foundations Associate, Agentic AI', 'Round 1 cleared     HackCellence x Embark, with StayGuard', 'Lead Member         Media Cell, 5+ people, TEDx website'],
+    coffee: () => { const n = pour(); return ['   ( (', '    ) )', '  ........', '  |      |]', '  \\      /', "   `----'", `coffee++  (cup ${n} on this page)`]; },
+    travel: () => ['KTA -> JAI -> ???', 'Kota for school, Jaipur for college.', 'Next stop: wherever the coffee is good.'],
+    contact: () => ['email     khushisinghal736@gmail.com', {t: 'github    github.com/khushisinghal21', h: 'https://github.com/khushisinghal21'}, {t: 'linkedin  linkedin.com/in/khushi-singhal-200421kh', h: 'https://www.linkedin.com/in/khushi-singhal-200421kh'}],
+    ls: () => ['projects/  skills.py  experience.log  achievements.md  coffee.sh  travel.md  contact.vcf'],
+    'sudo hire-khushi': () => ['[sudo] checking permissions... granted.', 'Drafting offer letter for Khushi Singhal...', 'Start date: immediately.', 'Next step: email khushisinghal736@gmail.com'],
+    clear: () => { out.textContent = ''; return []; }
+  };
+  const alias = {'cat skills.py': 'skills', 'cat experience.log': 'experience', 'cat achievements.md': 'achievements', 'cat travel.md': 'travel', 'cat contact.vcf': 'contact', 'cd projects': 'projects', 'cd projects/': 'projects', './coffee.sh': 'coffee', 'sh coffee.sh': 'coffee', 'sudo hire khushi': 'sudo hire-khushi', 'hire': 'sudo hire-khushi'};
+  const run = raw => {
+    const cmd = raw.trim().replace(/\s+/g, ' ');
+    if (!cmd) return;
+    hist.push(cmd); hi = hist.length;
+    const low = cmd.toLowerCase();
+    const key = alias[low] || low;
+    if (key !== 'clear') say(`khushi@portfolio:~$ ${cmd}`, 'echo');
+    const m = cmd.match(/^skills\s*\[\s*["']?([\w]+)["']?\s*\]$/i);
+    if (m) {
+      const k = m[1].toLowerCase();
+      if (skills[k]) say(JSON.stringify(skills[k], null, 1).replace(/\n\s*/g, ' '));
+      else say(`KeyError: '${m[1]}'. Try one of: ${Object.keys(skills).join(', ')}`, 'dim');
+    } else {
+      const f = C[key];
+      const lines = f ? f() : [`command not found: ${cmd}`, 'Type help to see what I can do.'];
+      lines.forEach(l => typeof l === 'string' ? say(l, f ? '' : 'dim') : link(l.t, l.h));
+    }
+    out.scrollTop = out.scrollHeight;
+  };
+  const typeCmd = cmd => {
+    let i = 0;
+    const t = setInterval(() => {
+      inp.value = cmd.slice(0, ++i);
+      if (i >= cmd.length) { clearInterval(t); setTimeout(() => { run(cmd); inp.value = ''; }, 280); }
+    }, 90);
+  };
+  say('Welcome to my corner of the internet. Type help to look around.', 'dim');
+  if (calm || !('IntersectionObserver' in window)) run('whoami');
+  $('#tform').addEventListener('submit', e => { e.preventDefault(); run(inp.value); inp.value = ''; });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' && hi > 0) { hi--; inp.value = hist[hi]; e.preventDefault(); }
+    if (e.key === 'ArrowDown') { hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ''; e.preventDefault(); }
+  });
+  $$('[data-run]').forEach(b => b.addEventListener('click', () => run(b.dataset.run)));
+
+  /* copy email */
+  const copy = $('#copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('khushisinghal736@gmail.com'); flash(copy, 'Copied', 'Copy email'); }
+    catch (e) { flash(copy, 'Select the address to copy', 'Copy email'); }
+  });
+
+  /* active nav link, back-to-top button, progress bar fallback */
+  const navLinks = $$('.links a');
+  const secs = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  const toplink = $('#toplink'), bar = $('#progress');
+  const noTimeline = !(window.CSS && CSS.supports('animation-timeline: scroll()'));
+  const onScroll = () => {
+    const y = scrollY, mid = y + innerHeight * .35;
+    let cur = null;
+    secs.forEach(s => { if (s.offsetTop <= mid) cur = s.id; });
+    navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+    toplink.classList.toggle('show', y > innerHeight * .9);
+    if (noTimeline) { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`; }
+  };
+  addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+}
+</script>
+</body>
+</html>
